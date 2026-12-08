@@ -35,6 +35,20 @@ projects (with screenshots), skills, experience, education and contact details. 
 Until the first save, the site shows the defaults in `client/src/data/portfolio.js`.
 It also falls back to those defaults if Supabase cannot be reached.
 
+## Contact form (emails you every message)
+
+The form calls the Supabase Edge Function `supabase/functions/contact`, which saves the
+message in `contact_messages` and emails it to you through Resend (free: 3,000 emails/month).
+
+1. Run `supabase/contact.sql` in the SQL Editor.
+2. Sign up at [resend.com](https://resend.com) **with the email that should receive messages**, then create an API key.
+3. Supabase → **Edge Functions → Deploy a new function → Via Editor**, name it `contact`,
+   paste `supabase/functions/contact/index.ts`, and deploy.
+4. In the function's **Details**, turn **off** "Verify JWT" (the public form has no login).
+5. **Edge Functions → Secrets**: add `RESEND_API_KEY` and `CONTACT_TO_EMAIL`.
+
+Messages are also visible in **Table Editor → contact_messages**.
+
 ## Deploy on Vercel (free)
 
 1. Push this repo to GitHub

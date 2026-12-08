@@ -13,6 +13,7 @@ export const profile = {
   intro:
     'I build responsive web experiences and practical full-stack applications, from intuitive interfaces to APIs and database-backed features.',
   location: 'Lahore, Pakistan',
+  timezone: 'UTC+5',
   badge: 'Full-Stack Developer · Lahore, Pakistan', // small pill above the name
   badges: ['React & Next.js', 'Node.js & MongoDB'], // floating labels around the photo
   // Replace with your own photo, e.g. '/profile.png' (put the file in client/public/)
@@ -22,7 +23,7 @@ export const profile = {
 };
 
 export const contact = {
-  email: '[Add email]',
+  email: 'aliejaz4600@gmail.com',
   phone: '[Add phone]',
   github: '', // e.g. 'https://github.com/your-username'
   linkedin: '', // e.g. 'https://www.linkedin.com/in/your-profile'
@@ -261,7 +262,11 @@ export function withDefaults(data) {
   if (!data || typeof data !== 'object') return defaultContent;
   const merged = { ...defaultContent, ...data };
   for (const key of ['profile', 'about', 'contact', 'education']) {
-    merged[key] = { ...defaultContent[key], ...(data[key] || {}) };
+    const saved = Object.fromEntries(
+      // A leftover "[placeholder]" in saved content should not hide a real default
+      Object.entries(data[key] || {}).filter(([, v]) => !(typeof v === 'string' && v.startsWith('[')))
+    );
+    merged[key] = { ...defaultContent[key], ...saved };
   }
   for (const key of ['techTiles', 'services', 'skillGroups', 'projects', 'experience', 'stats', 'focusAreas', 'typewriterRoles', 'whyMe']) {
     if (!Array.isArray(merged[key])) merged[key] = defaultContent[key];

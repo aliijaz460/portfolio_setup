@@ -13,7 +13,7 @@ export default function Footer() {
         <nav aria-label="Footer">
           {navLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
-        <p className="footer__copy">© {new Date().getFullYear()} {profile.name}. Built with React.</p>
+        <p className="footer__copy">© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
       </div>
     </footer>
   );

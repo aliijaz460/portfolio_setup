@@ -14,6 +14,7 @@ export const sections = [
       { name: 'headline', label: 'Headline', type: 'text', hint: 'Shown in yellow under the title' },
       { name: 'intro', label: 'Intro', type: 'textarea' },
       { name: 'location', label: 'Location', type: 'text' },
+      { name: 'timezone', label: 'Time zone', type: 'text', hint: 'Shown next to your location, e.g. UTC+5' },
       { name: 'badge', label: 'Badge above name', type: 'text', hint: 'Small pill at the top of the page' },
       { name: 'badges', label: 'Labels around photo (comma-separated)', type: 'tags', hint: 'The first two are shown' },
       { name: 'photo', label: 'Profile photo', type: 'image', hint: 'Shown in a circle — a square photo with your face in the centre works best' },
@@ -153,7 +154,7 @@ export const sections = [
     kind: 'object',
     fields: [
       { name: 'email', label: 'Email', type: 'text' },
-      { name: 'phone', label: 'Phone', type: 'text' },
+      { name: 'phone', label: 'Phone / WhatsApp', type: 'text', hint: 'With country code, e.g. +92 300 1234567 — adds a WhatsApp button' },
       { name: 'github', label: 'GitHub URL', type: 'url' },
       { name: 'linkedin', label: 'LinkedIn URL', type: 'url' },
     ],

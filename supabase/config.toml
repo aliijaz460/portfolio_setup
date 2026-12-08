@@ -1,0 +1,3 @@
+[functions.contact]
+# The public contact form calls this function with the publishable key, which is not a JWT
+verify_jwt = false

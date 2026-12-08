@@ -99,17 +99,17 @@ export default function Hero() {
 
           <div className="hero__actions">
             <a href="#contact" className="btn btn--primary">
-              Hire me <ArrowRight size={16} aria-hidden="true" />
+              Hire Me <ArrowRight size={16} aria-hidden="true" />
             </a>
-            <a href="#projects" className="btn btn--ghost">Explore projects</a>
+            <a href="#projects" className="btn btn--ghost">Explore Projects</a>
             {isSet(contact.email) && (
-              <button type="button" className="btn btn--ghost" onClick={() => copy('email', contact.email)}>
-                {copied === 'email' ? <Check size={15} /> : <Copy size={15} />}
-                {copied === 'email' ? 'Copied' : 'Copy email'}
+              <button type="button" className="btn btn--ghost btn--icon" onClick={() => copy('email', contact.email)} aria-live="polite">
+                {copied === 'email' ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                {copied === 'email' ? 'Copied!' : 'Copy Email'}
               </button>
             )}
             {profile.cvUrl && (
-              <a href={fileUrl(profile.cvUrl)} className="btn btn--ghost" target="_blank" rel="noreferrer">
+              <a href={fileUrl(profile.cvUrl)} className="btn btn--ghost btn--icon" target="_blank" rel="noreferrer" download>
                 <Download size={15} aria-hidden="true" /> CV
               </a>
             )}

@@ -1,4 +1,4 @@
-import { Check, Copy, Download, GraduationCap, Mail, Phone, Sparkles, User } from 'lucide-react';
+import { Check, Download, GraduationCap, Mail, Phone, Sparkles, User } from 'lucide-react';
 import { useContent } from '../ContentContext.jsx';
 import { fileUrl } from '../api.js';
 import { isSet, useCopy } from '../hooks.js';
@@ -8,10 +8,11 @@ export default function About() {
   const { about, profile, contact, education, focusAreas } = useContent();
   const [copied, copy] = useCopy();
 
+  const whatsapp = isSet(contact.phone) ? `https://wa.me/${String(contact.phone).replace(/\D/g, '')}` : null;
   const rows = [
-    { key: 'email', label: 'Email', value: contact.email, Icon: Mail },
-    { key: 'phone', label: 'Phone', value: contact.phone, Icon: Phone },
-  ];
+    isSet(contact.email) && { key: 'email', label: 'Primary Email', value: contact.email, Icon: Mail, tone: 'cyan' },
+    isSet(contact.phone) && { key: 'phone', label: 'Phone / WhatsApp', value: contact.phone, Icon: Phone, tone: 'green' },
+  ].filter(Boolean);
 
   return (
     <section id="about" className="section container">
@@ -50,18 +51,22 @@ export default function About() {
         <Reveal className="card bento__connect">
           <div className="card__row">
             <p className="eyebrow">Direct connect</p>
-            {profile.location && <span className="online">{profile.location}</span>}
+            {profile.location && (
+              <span className="online">{profile.location}{profile.timezone ? ` (${profile.timezone})` : ''}</span>
+            )}
           </div>
-          {rows.map(({ key, label, value, Icon }) => (
+          {rows.map(({ key, label, value, Icon, tone }) => (
             <div key={key} className="line">
-              <span className="icon-box icon-box--sm icon-box--cyan"><Icon size={17} aria-hidden="true" /></span>
+              <span className={`icon-box icon-box--sm icon-box--${tone}`}><Icon size={17} aria-hidden="true" /></span>
               <div>
                 <small>{label}</small>
-                <strong>{value}</strong>
+                <strong className="line__value">{value}</strong>
               </div>
-              {isSet(value) && (
-                <button type="button" className="chip-btn" onClick={() => copy(key, value)}>
-                  {copied === key ? <Check size={13} /> : <Copy size={13} />}
+              {key === 'phone' ? (
+                <a href={whatsapp} className="chip-btn chip-btn--whatsapp" target="_blank" rel="noreferrer">WhatsApp</a>
+              ) : (
+                <button type="button" className="chip-btn" onClick={() => copy(key, value)} aria-live="polite">
+                  {copied === key && <Check size={13} aria-hidden="true" />}
                   {copied === key ? 'Copied' : 'Copy'}
                 </button>
               )}
@@ -69,11 +74,11 @@ export default function About() {
           ))}
           <div className="bento__buttons">
             {profile.cvUrl && (
-              <a href={fileUrl(profile.cvUrl)} className="btn btn--primary" target="_blank" rel="noreferrer">
-                <Download size={15} aria-hidden="true" /> Download CV
+              <a href={fileUrl(profile.cvUrl)} className="btn btn--primary bento__cv" target="_blank" rel="noreferrer" download>
+                <Download size={16} aria-hidden="true" /> Download CV
               </a>
             )}
-            <a href="#contact" className={`btn ${profile.cvUrl ? 'btn--ghost' : 'btn--primary'}`}>Contact me</a>
+            <a href="#contact" className={`btn ${profile.cvUrl ? 'btn--ghost' : 'btn--primary'}`}>Contact Me</a>
           </div>
         </Reveal>
 

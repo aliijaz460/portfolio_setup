@@ -44,6 +44,20 @@ export const api = {
     if (error) throw error;
   },
 
+  async sendMessage(form) {
+    if (!supabase) throw new Error('The contact form is not available right now.');
+    const { error } = await supabase.functions.invoke('contact', { body: form });
+    if (!error) return;
+    let message = 'Could not send your message. Please try again.';
+    try {
+      const data = await error.context?.json();
+      if (data?.error) message = data.error;
+    } catch {
+      /* network error: keep the generic message */
+    }
+    throw new Error(message);
+  },
+
   async upload(file) {
     if (!supabase) throw new Error('Supabase is not configured.');
     const ext = file.name.split('.').pop();
